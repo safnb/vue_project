@@ -15,11 +15,16 @@
       <v-divider></v-divider>
 
       <v-list dense>
-        <v-list-item>
+        <!-- Динамические ссылки из массива links -->
+        <v-list-item
+          v-for="link in links"
+          :key="link.title"
+          :to="link.url"
+        >
           <template v-slot:prepend>
-            <v-icon icon="mdi-cake-variant"></v-icon>
+            <v-icon :icon="link.icon"></v-icon>
           </template>
-          <v-list-item-title>Link One</v-list-item-title>
+          <v-list-item-title>{{ link.title }}</v-list-item-title>
         </v-list-item>
       </v-list>
     </v-navigation-drawer>
@@ -32,7 +37,7 @@
       <v-toolbar-items class="hidden-sm-and-down">
         <v-btn
           v-for="link in links"
-          :key="link.title"
+          :key="'top-' + link.title"
           :to="link.url"
         >
           <v-icon start :icon="link.icon"></v-icon>
