@@ -27,13 +27,17 @@
     <v-app-bar app dark color="primary">
       <v-app-bar-nav-icon @click="drawer = !drawer"></v-app-bar-nav-icon>
       <v-spacer></v-spacer>
+      
+      <!-- Динамические кнопки из массива links -->
       <v-toolbar-items class="hidden-sm-and-down">
-        <v-btn>
-          <v-icon start icon="mdi-cake-variant"></v-icon>
-          Вход
+        <v-btn
+          v-for="link in links"
+          :key="link.title"
+          :to="link.url"
+        >
+          <v-icon start :icon="link.icon"></v-icon>
+          {{ link.title }}
         </v-btn>
-        <v-btn>Регистрация</v-btn>
-        <v-btn>Меню</v-btn>
       </v-toolbar-items>
     </v-app-bar>
 
@@ -48,6 +52,13 @@ export default {
   data() {
     return {
       drawer: false,
+      links: [
+        {title: "Login", icon: "mdi-lock", url: "/login"},
+        {title: "Registration", icon: "mdi-face", url: "/registration"},
+        {title: "Orders", icon: "mdi-bookmark-multiple-outline", url: "/orders"},
+        {title: "New ad", icon: "mdi-note-plus-outline", url: "/new"},
+        {title: "My ads", icon: "mdi-view-list-outline", url: "/list"}
+      ]
     }
   }
 }
