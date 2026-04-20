@@ -36,7 +36,7 @@
         <v-row>
           <v-col cols="8">
             <img
-              src="https://cdn.vuetifyjs.com/images/carousel/squirrel.jpg"
+              src="https://i.pinimg.com/736x/c6/03/26/c603264efe22c1e7c6f9829ccf1f0058.jpg"
               height="150"
               class="mt-3"
             />
@@ -72,11 +72,22 @@
 export default {
   data() {
     return {
+      valid: false,
+      title: "",
+      description: "",
+      promo: true
     }
   },
   methods: {
     createAd() {
-      // Метод будет заполнен позже
+      if (this.$refs.form.validate()) {
+        const ad = {
+          title: this.title,
+          desc: this.description,
+          promo: this.promo
+        }
+        console.log(ad)
+      }
     }
   }
 }
