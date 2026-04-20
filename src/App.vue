@@ -15,7 +15,6 @@
       <v-divider></v-divider>
 
       <v-list dense>
-        <!-- Динамические ссылки из массива links -->
         <v-list-item
           v-for="link in links"
           :key="link.title"
@@ -31,9 +30,15 @@
 
     <v-app-bar app dark color="primary">
       <v-app-bar-nav-icon @click="drawer = !drawer"></v-app-bar-nav-icon>
-      <v-spacer></v-spacer>
+    
+      <v-toolbar-title>
+        <v-btn text to="/" class="font-weight-bold">
+         Главная
+        </v-btn>
+      </v-toolbar-title>
       
-      <!-- Динамические кнопки из массива links -->
+      <v-spacer></v-spacer>
+    
       <v-toolbar-items class="hidden-sm-and-down">
         <v-btn
           v-for="link in links"
@@ -57,7 +62,7 @@ export default {
   data() {
     return {
       drawer: false,
-links: [
+      links: [
         {title: "Все объявления", icon: "mdi-view-list", url: "/ads"},
         {title: "Просмотр объявления", icon: "mdi-eye", url: "/ad/1"},
         {title: "Новое объявление", icon: "mdi-note-plus-outline", url: "/new"},
