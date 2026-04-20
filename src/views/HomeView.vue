@@ -1,12 +1,12 @@
 <template>
   <div>
-    <!-- Первый контейнер - Carousel -->
+    <!-- Первый контейнер - Carousel (только промо) -->
     <v-container>
       <v-row justify="center">
         <v-col cols="12" xs="12">
           <v-carousel>
             <v-carousel-item
-              v-for="ad in ads"
+              v-for="ad in promoAds"
               :key="ad.id"
               :src="ad.src"
               cover
@@ -22,7 +22,7 @@
       </v-row>
     </v-container>
 
-    <!-- Второй контейнер - Grid -->
+    <!-- Второй контейнер - Grid (все объявления) -->
     <v-container>
       <v-row justify="center">
         <v-col cols="12" xs="12">
@@ -109,6 +109,11 @@ export default {
           id: "6"
         }
       ]
+    }
+  },
+  computed: {
+    promoAds() {
+      return this.ads.filter(ad => ad.promo === true)
     }
   }
 }
