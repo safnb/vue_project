@@ -2,9 +2,9 @@
   <v-container>
     <v-row justify="center">
       <v-col cols="12" sm="8" lg="6">
-        <v-card class="elevation-12"> 
+        <v-card class="elevation-12">  <!-- исправлено elevation -->
           <v-toolbar dark color="primary">
-            <v-toolbar-title>Registration</v-toolbar-title>  
+            <v-toolbar-title>Registration</v-toolbar-title>
           </v-toolbar>
           <v-card-text>
             <v-form v-model="valid" ref="form" validation>
@@ -17,6 +17,7 @@
                 :rules="emailRules" 
               >
               </v-text-field>
+              
               <v-text-field  
                 prepend-icon="mdi-lock" 
                 name="password" 
@@ -25,6 +26,17 @@
                 v-model="password"
                 :rules="passwordRules" 
               ></v-text-field>
+              
+              <!-- НОВОЕ ПОЛЕ: Подтверждение пароля -->
+              <v-text-field  
+                prepend-icon="mdi-lock" 
+                name="confirm-password" 
+                label="Confirm Password" 
+                type="password" 
+                v-model="confirmPassword"
+                :rules="confirmPasswordRules" 
+              ></v-text-field>
+              
             </v-form> 
           </v-card-text>
           <v-card-actions>
@@ -34,7 +46,7 @@
               @click="onSubmit"
               :disabled="!valid"
             >
-              Create Account 
+              Create Account
             </v-btn>
           </v-card-actions>	
         </v-card>
@@ -49,6 +61,7 @@ export default {
     return {
       email: "",
       password: "",
+      confirmPassword: "",  
       valid: false,
       emailRules: [
         v => !!v || 'E-mail is required',
@@ -57,6 +70,11 @@ export default {
       passwordRules: [
         v => !!v || 'Password is required',
         v => (v && v.length >= 6) || 'Password must be more or equal than 6 characters'
+      ],
+      // НОВЫЕ ПРАВИЛА для подтверждения пароля
+      confirmPasswordRules: [
+        v => !!v || 'Password is required',
+        v => v === this.password || 'Password should match'
       ]
     } 	
   },
@@ -67,7 +85,8 @@ export default {
           email: this.email,
           password: this.password
         }
-        console.log('Регистрация пользователя:', user) 
+        console.log('Регистрация:', user)
+        // Здесь будет отправка данных на сервер
       }
     }
   }
