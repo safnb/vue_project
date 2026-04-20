@@ -36,7 +36,7 @@
         <v-row>
           <v-col cols="8">
             <img
-              src="https://cdn.vuetifyjs.com/images/carousel/squirrel.jpg"
+              src="https://i.pinimg.com/1200x/a3/eb/1e/a3eb1e5d87229ecdea29bfcd04453123.jpg"
               height="150"
               class="mt-3"
             />
@@ -88,7 +88,7 @@ export default {
           title: this.title,
           desc: this.description,
           promo: this.promo,
-          src: "https://cdn.vuetifyjs.com/images/cards/cooking.png"
+          src: "https://i.pinimg.com/1200x/3f/fe/4a/3ffe4a3e267fb92f41eda4c434599ba8.jpg"
         }
         
         this.$store.dispatch('createAd', ad)
