@@ -1,80 +1,76 @@
-<template>
+<template> 
   <v-container>
     <v-row justify="center">
       <v-col cols="12" sm="8" lg="6">
-        <v-card class="elevation-12">
+        <v-card class="elevation-12">  <!-- ← ИСПРАВЛЕНО -->
           <v-toolbar dark color="primary">
             <v-toolbar-title>Login</v-toolbar-title>
           </v-toolbar>
-          
           <v-card-text>
-            <!-- ВАЖНО: убрал лишний пробел в validation -->
             <v-form v-model="valid" ref="form" validation>
               <v-text-field
-                prepend-icon="mdi-account"
-                name="email"
-                label="Email"
-                type="email"
+                prepend-icon="mdi-account" 
+                name="email" 
+                label="Email" 
+                type="email" 
                 v-model="email"
-                :rules="emailRules"
-                required
-              ></v-text-field>
-              
-              <v-text-field
-                prepend-icon="mdi-lock"
-                name="password"
-                label="Password"
-                type="password"
+                :rules="emailRules" 
+              >
+              </v-text-field>
+              <v-text-field  
+                prepend-icon="mdi-lock" 
+                name="password" 
+                label="Password" 
+                type="password" 
                 v-model="password"
-                :rules="passwordRules"
-                required
+                :rules="passwordRules" 
               ></v-text-field>
-            </v-form>
+            </v-form> 
           </v-card-text>
-          
           <v-card-actions>
             <v-spacer></v-spacer>
-            <!-- Добавил обработчик кнопки -->
-            <v-btn color="primary" @click="submitLogin" :disabled="!valid">
+            <v-btn 
+              color="primary"
+              @click="onSubmit"
+              :disabled="!valid"
+            >
               Login
             </v-btn>
-          </v-card-actions>
+          </v-card-actions>	
         </v-card>
       </v-col>
-    </v-row>
+    </v-row> 
   </v-container>
 </template>
 
 <script>
 export default {
-  data() {
+  data () { 
     return {
       email: "",
       password: "",
-      valid: false,  // переменная для отслеживания валидности формы
+      valid: false,
       emailRules: [
         v => !!v || 'E-mail is required',
         v => /.+@.+\..+/.test(v) || 'E-mail must be valid'
       ],
       passwordRules: [
-        v => !!v || 'Password is required',  // исправил "Name" на "Password"
+        v => !!v || 'Password is required',
         v => (v && v.length >= 6) || 'Password must be more or equal than 6 characters'
       ]
-    }
+    } 	
   },
   methods: {
-    submitLogin() {
-      // Проверяем валидность формы
-      if (this.$refs.form.validate()) {
-        // Здесь будет логика отправки данных
-        console.log('Форма валидна!', {
+    onSubmit(){
+      if (this.$refs.form.validate()){
+        const user = {
           email: this.email,
           password: this.password
-        });
-        // Добавьте вызов API для логина
-        // this.$router.push('/')
+        }
+        console.log('Пользователь:', user)
+        // Здесь будет отправка данных на сервер
       }
     }
   }
-}
+} 
 </script>
