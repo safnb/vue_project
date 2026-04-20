@@ -36,7 +36,7 @@
         <v-row>
           <v-col cols="8">
             <img
-              src="https://i.pinimg.com/736x/c6/03/26/c603264efe22c1e7c6f9829ccf1f0058.jpg"
+              src="https://i.pinimg.com/1200x/2e/15/c9/2e15c9722082fc3c417639b9b97bc6c1.jpg"
               height="150"
               class="mt-3"
             />
@@ -75,7 +75,8 @@ export default {
       valid: false,
       title: "",
       description: "",
-      promo: true
+      promo: true,
+      loading: false
     }
   },
   methods: {
@@ -84,9 +85,10 @@ export default {
         const ad = {
           title: this.title,
           desc: this.description,
-          promo: this.promo
+          promo: this.promo,
+          src: "https://i.pinimg.com/736x/34/0b/a2/340ba2927814e87228102badc1a71b35.jpg"
         }
-        console.log(ad)
+        console.log('Создано объявление:', ad)
       }
     }
   }
