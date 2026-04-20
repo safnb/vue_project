@@ -63,7 +63,7 @@ export default {
     return {
       drawer: false,
       links: [
-        {title: "Все объявления", icon: "mdi-view-list", url: "/ads"},
+        {title: "Все объявления", icon: "mdi-view-list", url: "/list"},  // ← ИСПРАВЛЕНО
         {title: "Просмотр объявления", icon: "mdi-eye", url: "/ad/1"},
         {title: "Новое объявление", icon: "mdi-note-plus-outline", url: "/new"},
         {title: "Вход", icon: "mdi-login", url: "/login"},

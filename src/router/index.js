@@ -1,7 +1,6 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'  // измените createWebHistory на createWebHashHistory
 import HomeView from '../views/HomeView.vue'
 
-// ↓↓↓ ИСПРАВЬТЕ ПУТИ ↓↓↓
 import AdView from '../views/Ads/AdView.vue'
 import AdListView from '../views/Ads/AdListView.vue'
 import NewAdView from '../views/Ads/NewAdView.vue'
@@ -48,7 +47,7 @@ const routes = [
 ]
 
 const router = createRouter({
-  history: createWebHistory(process.env.BASE_URL),
+  history: createWebHashHistory(),  // изменено с createWebHistory
   routes
 })
 
