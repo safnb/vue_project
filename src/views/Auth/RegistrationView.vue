@@ -91,14 +91,15 @@ export default {
         }
         
         this.$store.dispatch('registerUser', user)
-        
-        console.log('Регистрация:', user)
-        
-        this.email = ''
-        this.password = ''
-        this.confirmPassword = ''
-        this.$refs.form.resetValidation()
-        this.$router.push('/login')
+          .then(() => {
+            // Успешная регистрация
+            console.log('Регистрация успешна!')
+            this.$router.push("/")
+          })
+          .catch((err) => {
+            // Ошибка регистрации
+            console.log('Ошибка регистрации:', err.message)
+          })
       }
     }
   }
