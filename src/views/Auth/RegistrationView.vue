@@ -2,7 +2,7 @@
   <v-container>
     <v-row justify="center">
       <v-col cols="12" sm="8" lg="6">
-        <v-card class="elevation-12">  <!-- исправлено elevation -->
+        <v-card class="elevation-12">
           <v-toolbar dark color="primary">
             <v-toolbar-title>Registration</v-toolbar-title>
           </v-toolbar>
@@ -27,7 +27,6 @@
                 :rules="passwordRules" 
               ></v-text-field>
               
-              <!-- НОВОЕ ПОЛЕ: Подтверждение пароля -->
               <v-text-field  
                 prepend-icon="mdi-lock" 
                 name="confirm-password" 
@@ -71,22 +70,31 @@ export default {
         v => !!v || 'Password is required',
         v => (v && v.length >= 6) || 'Password must be more or equal than 6 characters'
       ],
-      // НОВЫЕ ПРАВИЛА для подтверждения пароля
       confirmPasswordRules: [
-        v => !!v || 'Password is required',
+        v => !!v || 'Confirm password is required',
         v => v === this.password || 'Password should match'
       ]
     } 	
   },
   methods: {
-    onSubmit(){
-      if (this.$refs.form.validate()){
+    onSubmit() {
+      if (this.$refs.form.validate()) {
         const user = {
           email: this.email,
           password: this.password
         }
+        
+        // Отправляем action для регистрации в store
+        this.$store.dispatch('registerUser', user)
+        
         console.log('Регистрация:', user)
-        // Здесь будет отправка данных на сервер
+        
+        // Очищаем форму и перенаправляем на страницу входа
+        this.email = ''
+        this.password = ''
+        this.confirmPassword = ''
+        this.$refs.form.resetValidation()
+        this.$router.push('/login')
       }
     }
   }
