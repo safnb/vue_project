@@ -43,7 +43,8 @@
             <v-btn 
               color="primary"
               @click="onSubmit"
-              :disabled="!valid"
+              :loading="loading"
+              :disabled="!valid || loading"
             >
               Create Account
             </v-btn>
@@ -56,7 +57,7 @@
 
 <script>
 export default {
-  data () { 
+  data() { 
     return {
       email: "",
       password: "",
@@ -76,6 +77,11 @@ export default {
       ]
     } 	
   },
+  computed: {
+    loading() {
+      return this.$store.getters.loading
+    }
+  },
   methods: {
     onSubmit() {
       if (this.$refs.form.validate()) {
@@ -84,12 +90,10 @@ export default {
           password: this.password
         }
         
-        // Отправляем action для регистрации в store
         this.$store.dispatch('registerUser', user)
         
         console.log('Регистрация:', user)
         
-        // Очищаем форму и перенаправляем на страницу входа
         this.email = ''
         this.password = ''
         this.confirmPassword = ''
