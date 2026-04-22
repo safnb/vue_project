@@ -4,7 +4,7 @@
       <v-col cols="8" offset="2">
         <h1 class="text--secondary mb-3 mt-3">Create Ad</h1>
 
-        <v-form v-model="valid" ref="form" validation>
+        <v-form v-model="valid" ref="form" lazy-validation>
           <v-text-field
             name="title"
             label="Ad Title"
@@ -36,7 +36,7 @@
         <v-row>
           <v-col cols="8">
             <img
-              src="https://i.pinimg.com/1200x/a3/eb/1e/a3eb1e5d87229ecdea29bfcd04453123.jpg"
+              src="https://i.pinimg.com/1200x/3f/fe/4a/3ffe4a3e267fb92f41eda4c434599ba8.jpg"
               height="150"
               class="mt-3"
             />
@@ -75,15 +75,17 @@ export default {
       valid: false,
       title: "",
       description: "",
-      promo: true,
-      loading: false
+      promo: true
+    }
+  },
+  computed: {
+    loading() {
+      return this.$store.getters.loading
     }
   },
   methods: {
     createAd() {
       if (this.$refs.form.validate()) {
-        this.loading = true
-        
         const ad = {
           title: this.title,
           desc: this.description,
@@ -92,16 +94,16 @@ export default {
         }
         
         this.$store.dispatch('createAd', ad)
-        
-        console.log('Создано объявление:', ad)
-        
-        this.title = ''
-        this.description = ''
-        this.promo = false
-        this.loading = false
-        this.$refs.form.resetValidation()
-        
-        this.$router.push('/list')
+          .then(() => {
+            this.title = ''
+            this.description = ''
+            this.promo = false
+            this.$refs.form.resetValidation()
+            this.$router.push('/list')
+          })
+          .catch((err) => {
+            console.log(err.message)
+          })
       }
     }
   }
