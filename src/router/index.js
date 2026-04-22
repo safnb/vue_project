@@ -1,5 +1,6 @@
-import { createRouter, createWebHashHistory } from 'vue-router'  // измените createWebHistory на createWebHashHistory
+import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
+import AuthGuard from './auth-guard'
 
 import AdView from '../views/Ads/AdView.vue'
 import AdListView from '../views/Ads/AdListView.vue'
@@ -23,12 +24,14 @@ const routes = [
   {
     path: "/list",
     name: "list",
-    component: AdListView
+    component: AdListView,
+    beforeEnter: AuthGuard
   },
   {
     path: "/new",
     name: "newAd",
-    component: NewAdView
+    component: NewAdView,
+    beforeEnter: AuthGuard
   },
   {
     path: "/login",
@@ -43,12 +46,13 @@ const routes = [
   {
     path: "/orders",
     name: "orders",
-    component: OrdersView
+    component: OrdersView,
+    beforeEnter: AuthGuard
   }
 ]
 
 const router = createRouter({
-  history: createWebHashHistory(),  // изменено с createWebHistory
+  history: createWebHistory(process.env.BASE_URL),
   routes
 })
 
