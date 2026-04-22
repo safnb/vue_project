@@ -17,10 +17,10 @@ export default {
   mutations: {
     createOrder(state, payload) {
       state.orders.push(payload)
-      console.log('Order added to store:', payload)  // Для отладки
+      console.log('Order added to store:', payload)
     },
     clearError(state) {
-      // Очистка ошибки (если нужно)
+      // Очистка ошибки
     },
     setError(state, error) {
       console.error('Error:', error)
@@ -28,13 +28,11 @@ export default {
   },
   actions: {
     async createOrder({ commit }, { name, phone, adId, userId }) {
-      // Создаём экземпляр класса Order
       let payload = new Order(name, phone, adId, userId, false, Math.random())
       
       console.log('Creating order with payload:', payload)
       commit('clearError')
       
-      // Заглушка запроса
       let isRequestOk = true
       let promise = new Promise(function(resolve) {
         setTimeout(() => resolve('Done'), 3000)
@@ -42,7 +40,6 @@ export default {
       
       if (isRequestOk) {
         await promise.then(() => {
-          // Вызываем commit для добавления заказа
           commit('createOrder', payload)
         })
       } else {
@@ -54,15 +51,15 @@ export default {
     }
   },
   getters: {
-    orders(state) {
-      return state.orders
-    },
-    ordersByUserId(state, getters, rootState) {
-      const currentUser = rootState.user.user
-      if (currentUser) {
-        return state.orders.filter(order => order.userId === currentUser.id)
-      }
-      return []
+    orders(state, getters, rootState, rootGetters) {
+      // Получаем текущего пользователя из корневого геттера
+      const currentUser = rootGetters.user
+      
+      // Если пользователь не залогинен, возвращаем пустой массив
+      if (!currentUser) return []
+      
+      // Фильтруем заказы по userId текущего пользователя
+      return state.orders.filter(order => order.userId == currentUser.id)
     }
   }
 }

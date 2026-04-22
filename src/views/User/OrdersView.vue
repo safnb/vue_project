@@ -12,27 +12,31 @@
           No orders yet. Create your first order!
         </v-alert>
         
-        <v-card 
-          class="mb-3" 
-          max-width="1000"
-          v-for="order in orders" 
-          :key="order.id"
-        >
-          <v-row>
-            <v-col cols="12">
-              <v-card-text>
-                <p><strong>Order ID:</strong> {{ order.id }}</p>
-                <p><strong>Customer Name:</strong> {{ order.name }}</p>
-                <p><strong>Phone:</strong> {{ order.phone }}</p>
-                <p><strong>Ad ID:</strong> {{ order.adId }}</p>
-                <p><strong>User ID:</strong> {{ order.userId }}</p>
-                <v-chip :color="order.done ? 'success' : 'warning'">
-                  {{ order.done ? 'Completed' : 'Pending' }}
-                </v-chip>
-              </v-card-text>
-            </v-col>
-          </v-row>
-        </v-card>
+        <v-list subheader two-line flat>
+          <v-list-item 
+            v-for="order in orders" 
+            :key="order.id"
+          >
+            <template v-slot:prepend>
+              <v-list-item-action>
+                <v-checkbox
+                  :model-value="order.done"
+                  color="primary"
+                  @click="markDone(order)"
+                ></v-checkbox>
+              </v-list-item-action>
+            </template>
+
+            <v-list-item-title>{{ order.name }}</v-list-item-title>
+            <v-list-item-subtitle>{{ order.phone }}</v-list-item-subtitle>
+
+            <template v-slot:append>
+              <v-list-item-action>
+                <v-btn class="primary" :to="'/ad/' + order.adId">Open</v-btn>
+              </v-list-item-action>
+            </template>
+          </v-list-item>
+        </v-list>
         
       </v-col>
     </v-row>
@@ -43,9 +47,18 @@
 export default {
   name: 'OrdersView',
   computed: {
+    // Вычисляемое свойство orders получает данные из store через геттер
     orders() {
-      // Получаем все заказы из store
       return this.$store.getters.orders
+    }
+  },
+  methods: {
+    markDone(order) {
+      // Обновляем статус заказа
+      this.$store.dispatch('updateOrderStatus', {
+        orderId: order.id,
+        done: !order.done
+      })
     }
   },
   mounted() {
