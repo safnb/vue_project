@@ -57,7 +57,6 @@ export default {
       email: "",
       password: "",
       valid: false,
-      loading: false,
       emailRules: [
         v => !!v || 'E-mail is required',
         v => /.+@.+\..+/.test(v) || 'E-mail must be valid'
@@ -83,11 +82,9 @@ export default {
         
         this.$store.dispatch('loginUser', user)
           .then(() => {
-            // Успешный вход - перенаправляем на главную
             this.$router.push("/")
           })
           .catch((err) => {
-            // Ошибка входа
             console.log(err.message)
           })
       }
