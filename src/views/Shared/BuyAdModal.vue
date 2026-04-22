@@ -47,11 +47,12 @@
         <v-col cols="12">
           <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn @click="closeModal">Close</v-btn>
+            <v-btn @click="onClose">Close</v-btn>
             <v-btn 
-              color="success" 
-              @click="buyIt"
-              :disabled="!name || !phone"
+              @click="onSave" 
+              color="success"
+              :disabled="!name || !phone || loading"
+              :loading="loading"
             >
               Buy It!
             </v-btn>
@@ -69,27 +70,33 @@ export default {
     return {
       modal: false,
       name: '',
-      phone: ''
+      phone: '',
+      loading: false
     }
   },
   methods: {
-    closeModal() {
+    onClose() {
+      this.name = ""
+      this.phone = ""
       this.modal = false
-      this.name = ''
-      this.phone = ''
     },
-    buyIt() {
-      if (!this.name || !this.phone) {
-        alert('Please fill in all fields')
-        return
+    onSave() {
+      if (this.name !== '' && this.phone !== '') {
+        this.loading = true
+        
+        this.$store.dispatch('createOrder', {
+          name: this.name,
+          phone: this.phone,
+          adId: this.ad.id,
+          userId: this.ad.userId
+        })
+        .finally(() => {
+          this.loading = false
+          this.name = ""
+          this.phone = ""
+          this.modal = false
+        })
       }
-      
-      this.modal = false
-      alert(`Thank you ${this.name}!\nYou have successfully purchased: ${this.ad.title}\nWe will call you at: ${this.phone}`)
-      
-      // Очищаем поля после покупки
-      this.name = ''
-      this.phone = ''
     }
   }
 }
