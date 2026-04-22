@@ -50,7 +50,8 @@
             <v-card-actions>
               <v-spacer></v-spacer>
               <v-btn text :to="'/ad/' + ad.id">Открыть</v-btn>
-              <v-btn raised color="primary">Купить</v-btn>
+              <!-- Заменяем обычную кнопку на модальное окно -->
+              <buy-ad-modal :ad="ad"></buy-ad-modal>
             </v-card-actions>
           </v-card>
         </v-col>

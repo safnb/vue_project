@@ -5,13 +5,13 @@
         <v-card class="mt-5">
           <v-img
             height="400px"
-            :src="ad.src"
+            :src="ad ? ad.src : 'https://i.pinimg.com/1200x/3f/fe/4a/3ffe4a3e267fb92f41eda4c434599ba8.jpg'"
             cover
           ></v-img>
           
           <v-card-text>
-            <h1 class="text--primary mb-3">{{ ad.title }}</h1>
-            <p><strong>Автор / Продавец:</strong> {{ ad.desc }}</p>
+            <h1 class="text--primary mb-3">{{ ad ? ad.title : 'Loading...' }}</h1>
+            <p><strong>Автор / Продавец:</strong> {{ ad ? ad.desc : '' }}</p>
             
             <v-divider class="my-3"></v-divider>
             
@@ -23,7 +23,8 @@
           <v-card-actions>
             <v-spacer></v-spacer>
             <modal-dialog :ad="ad" v-if="isOwner"></modal-dialog>
-            <v-btn class="success" color="green">Buy</v-btn>
+            <!-- Заменяем обычную кнопку Buy на модальное окно -->
+            <buy-ad-modal :ad="ad" v-if="ad"></buy-ad-modal>
           </v-card-actions>
         </v-card>
       </v-col>
