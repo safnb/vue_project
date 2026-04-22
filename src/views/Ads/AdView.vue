@@ -22,7 +22,7 @@
           
           <v-card-actions>
             <v-spacer></v-spacer>
-            <EditAdModal />
+            <modal-dialog></modal-dialog>
             <v-btn class="success" color="green">Buy</v-btn>
           </v-card-actions>
         </v-card>
@@ -36,13 +36,14 @@ import EditAdModal from './EditAdModal.vue'
 
 export default {
   props: ['id'],
-  components: {
-    EditAdModal
-  },
   computed: {
     ad() {
-      return this.$store.getters.adById(this.id)
+      const id = this.id
+      return this.$store.getters.adById(id)
     }
+  },
+  components: {
+    'modal-dialog': EditAdModal
   }
 }
 </script>
