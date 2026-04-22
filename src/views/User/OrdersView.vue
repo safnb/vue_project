@@ -12,21 +12,27 @@
           No orders yet. Create your first order!
         </v-alert>
         
-        <v-list subheader two-line flat>
-          <v-list-item 
-            v-for="order in orders" 
-            :key="order.id"
-          >
-            <v-list-item-title>{{ order.name }}</v-list-item-title>
-            <v-list-item-subtitle>{{ order.phone }} - Ad ID: {{ order.adId }}</v-list-item-subtitle>
-            
-            <template v-slot:append>
-              <v-chip :color="order.done ? 'success' : 'warning'" small>
-                {{ order.done ? 'Done' : 'Pending' }}
-              </v-chip>
-            </template>
-          </v-list-item>
-        </v-list>
+        <v-card 
+          class="mb-3" 
+          max-width="1000"
+          v-for="order in orders" 
+          :key="order.id"
+        >
+          <v-row>
+            <v-col cols="12">
+              <v-card-text>
+                <p><strong>Order ID:</strong> {{ order.id }}</p>
+                <p><strong>Customer Name:</strong> {{ order.name }}</p>
+                <p><strong>Phone:</strong> {{ order.phone }}</p>
+                <p><strong>Ad ID:</strong> {{ order.adId }}</p>
+                <p><strong>User ID:</strong> {{ order.userId }}</p>
+                <v-chip :color="order.done ? 'success' : 'warning'">
+                  {{ order.done ? 'Completed' : 'Pending' }}
+                </v-chip>
+              </v-card-text>
+            </v-col>
+          </v-row>
+        </v-card>
         
       </v-col>
     </v-row>
@@ -38,11 +44,12 @@ export default {
   name: 'OrdersView',
   computed: {
     orders() {
+      // Получаем все заказы из store
       return this.$store.getters.orders
     }
   },
   mounted() {
-    console.log('Orders from store:', this.orders)
+    console.log('Orders loaded:', this.orders)
   }
 }
 </script>
