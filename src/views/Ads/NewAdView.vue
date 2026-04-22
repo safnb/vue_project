@@ -90,7 +90,7 @@ export default {
           title: this.title,
           desc: this.description,
           promo: this.promo,
-          src: "https://cdn.vuetifyjs.com/images/cards/cooking.png"
+          src: "https://i.pinimg.com/736x/2e/3e/1e/2e3e1e67e7d4ef2071c9aebdaddbc860.jpg"
         }
         
         this.$store.dispatch("createAd", ad)

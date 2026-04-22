@@ -46,7 +46,7 @@
         <v-col cols="12">
           <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn @click="modal = false">Cancel</v-btn>
+            <v-btn @click="closeModal">Cancel</v-btn>
             <v-btn color="success" @click="save">Save</v-btn>
           </v-card-actions>
         </v-col>
@@ -57,6 +57,12 @@
 
 <script>
 export default {
+  props: {
+    ad: {
+      type: Object,
+      required: true
+    }
+  },
   data() {
     return {
       modal: false,
@@ -64,9 +70,40 @@ export default {
       editedDesc: ""
     }
   },
+  watch: {
+    ad: {
+      handler(newAd) {
+        if (newAd) {
+          this.editedTitle = newAd.title
+          this.editedDesc = newAd.desc
+        }
+      },
+      immediate: true
+    },
+    modal(newValue) {
+      if (newValue && this.ad) {
+        this.editedTitle = this.ad.title
+        this.editedDesc = this.ad.desc
+      }
+    }
+  },
   methods: {
     save() {
-      // Здесь будет логика сохранения
+      const updatedAd = {
+        id: this.ad.id,
+        title: this.editedTitle,
+        desc: this.editedDesc
+      }
+      
+      this.$store.dispatch('updateAd', updatedAd)
+        .then(() => {
+          this.modal = false
+        })
+        .catch((err) => {
+          console.log(err)
+        })
+    },
+    closeModal() {
       this.modal = false
     }
   }

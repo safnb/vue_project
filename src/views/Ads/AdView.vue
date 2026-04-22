@@ -22,7 +22,7 @@
           
           <v-card-actions>
             <v-spacer></v-spacer>
-            <modal-dialog></modal-dialog>
+            <modal-dialog :ad="ad" v-if="isOwner"></modal-dialog>
             <v-btn class="success" color="green">Buy</v-btn>
           </v-card-actions>
         </v-card>
@@ -36,14 +36,18 @@ import EditAdModal from './EditAdModal.vue'
 
 export default {
   props: ['id'],
+  components: {
+    'modal-dialog': EditAdModal
+  },
   computed: {
     ad() {
       const id = this.id
       return this.$store.getters.adById(id)
+    },
+    isOwner() {
+      const currentUser = this.$store.getters.user
+      return currentUser && this.ad && this.ad.userId === currentUser.id
     }
-  },
-  components: {
-    'modal-dialog': EditAdModal
   }
 }
 </script>
