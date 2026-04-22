@@ -79,7 +79,7 @@ export default {
       modal: false,
       name: "",
       phone: "",
-      localLoading: false  // Локальный лоудер
+      localLoading: false
     }
   },
   methods: {
@@ -90,8 +90,9 @@ export default {
     },
     onSave() {
       if (this.name !== '' && this.phone !== '') {
-        this.localLoading = true  // Запускаем загрузку
+        this.localLoading = true
         
+        // Диспатчим в модуль order (обратите внимание на 'order')
         this.$store.dispatch('createOrder', {
           name: this.name,
           phone: this.phone,
@@ -99,7 +100,7 @@ export default {
           userId: this.ad.userId
         })
         .finally(() => {
-          this.localLoading = false  // Останавливаем загрузку
+          this.localLoading = false
           this.name = ""
           this.phone = ""
           this.modal = false
