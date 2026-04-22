@@ -80,18 +80,27 @@
 export default {
   data() {
     return {
-      drawer: false,
-      links: [
-        {title: "Все объявления", icon: "mdi-view-list", url: "/list"},
-        {title: "Просмотр объявления", icon: "mdi-eye", url: "/ad/1"},
-        {title: "Новое объявление", icon: "mdi-note-plus-outline", url: "/new"},
-        {title: "Вход", icon: "mdi-login", url: "/login"},
-        {title: "Регистрация", icon: "mdi-account-plus", url: "/registration"},
-        {title: "Мои заказы", icon: "mdi-bookmark-multiple-outline", url: "/orders"}
-      ]
+      drawer: false
     }
   },
   computed: {
+    isUserLoggedIn() {
+      return this.$store.getters.isUserLoggedIn
+    },
+    links() {
+      if (this.isUserLoggedIn) {
+        return [
+          {title: "Orders", icon: "mdi-bookmark-multiple-outline", url: "/orders"},
+          {title: "New ad", icon: "mdi-note-plus-outline", url: "/new"},
+          {title: "My ads", icon: "mdi-view-list-outline", url: "/list"}
+        ]
+      } else {
+        return [
+          {title: "Login", icon: "mdi-lock", url: "/login"},
+          {title: "Registration", icon: "mdi-face", url: "/registration"}
+        ]
+      }
+    },
     error() {
       return this.$store.getters.error
     }
