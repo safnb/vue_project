@@ -6,7 +6,7 @@
     <template v-slot:activator="{ props }">
       <v-btn
         v-bind="props"
-        color="warning"
+        color="primary"
       >
         Buy
       </v-btn>
@@ -16,7 +16,7 @@
       <v-row justify="center">
         <v-col cols="12">
           <v-card-title>
-            <h1 class="text--primary">Buy It</h1>
+            <h1 class="text--primary">Do you want to buy it?</h1>
           </v-card-title>
         </v-col>
       </v-row>
@@ -24,9 +24,21 @@
       <v-row justify="center">
         <v-col cols="12">
           <v-card-text>
-            <p>Are you sure you want to buy:</p>
-            <h3 class="mt-2 mb-2">{{ ad ? ad.title : 'this item' }}</h3>
-            <p class="text--secondary">Price: Ask the seller</p>
+            <v-text-field
+              name="name"
+              label="Your name"
+              type="text"
+              v-model="name"
+            >
+            </v-text-field>
+            
+            <v-text-field
+              name="phone"
+              label="Your phone"
+              type="text"
+              v-model="phone"
+            >
+            </v-text-field>
           </v-card-text>
         </v-col>
       </v-row>
@@ -35,13 +47,13 @@
         <v-col cols="12">
           <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn @click="modal = false">Cancel</v-btn>
+            <v-btn @click="closeModal">Close</v-btn>
             <v-btn 
               color="success" 
-              @click="confirmPurchase"
-              :loading="loading"
+              @click="buyIt"
+              :disabled="!name || !phone"
             >
-              Buy It
+              Buy It!
             </v-btn>
           </v-card-actions>
         </v-col>
@@ -52,29 +64,32 @@
 
 <script>
 export default {
-  name: 'BuyAdModal',
   props: ['ad'],
   data() {
     return {
       modal: false,
-      loading: false
+      name: '',
+      phone: ''
     }
   },
   methods: {
-    confirmPurchase() {
-      this.loading = true
+    closeModal() {
+      this.modal = false
+      this.name = ''
+      this.phone = ''
+    },
+    buyIt() {
+      if (!this.name || !this.phone) {
+        alert('Please fill in all fields')
+        return
+      }
       
-      // Имитация процесса покупки
-      setTimeout(() => {
-        this.loading = false
-        this.modal = false
-        
-        // Показываем уведомление об успешной покупке
-        alert(`You have successfully purchased: ${this.ad ? this.ad.title : 'item'}`)
-        
-        // Можно также вызвать action в store
-        // this.$store.dispatch('buyAd', this.ad)
-      }, 1500)
+      this.modal = false
+      alert(`Thank you ${this.name}!\nYou have successfully purchased: ${this.ad.title}\nWe will call you at: ${this.phone}`)
+      
+      // Очищаем поля после покупки
+      this.name = ''
+      this.phone = ''
     }
   }
 }

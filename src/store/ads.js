@@ -70,20 +70,13 @@ export default {
   },
   actions: {
     async createAd({ commit, rootGetters }, payload) {
-      // Генерируем уникальный id
       payload.id = Math.random()
-      
-      // Добавляем userId залогиненного пользователя
       const currentUser = rootGetters.user
       payload.userId = currentUser != null ? currentUser.id : '1'
       
-      // Очищаем ошибку
       commit('clearError', null, { root: true })
-      
-      // Запускаем лоудер
       commit('setLoading', true, { root: true })
       
-      // Имитация запроса к серверу
       let isRequestOk = true
       let promise = new Promise((resolve) => {
         setTimeout(() => resolve('Done'), 3000)
@@ -103,12 +96,10 @@ export default {
       }
     },
     
-    // НОВЫЙ action: updateAd
     async updateAd({ commit }, { title, desc, id }) {
       commit('clearError', null, { root: true })
       commit('setLoading', true, { root: true })
       
-      // Имитация запроса к серверу
       let isRequestOk = true
       let promise = new Promise((resolve) => {
         resolve('Done')
@@ -139,10 +130,16 @@ export default {
     },
     myAds(state, getters, rootState, rootGetters) {
       const currentUser = rootGetters.user
-      if (currentUser) {
-        return state.ads.filter(ad => ad.userId === currentUser.id)
-      }
-      return []
+      
+      // ВРЕМЕННО: показываем все объявления для теста
+      // Если хотите видеть только свои объявления - раскомментируйте код ниже и закомментируйте return state.ads
+      return state.ads
+      
+      // ОРИГИНАЛЬНЫЙ КОД (раскомментировать когда заработает авторизация):
+      // if (currentUser) {
+      //   return state.ads.filter(ad => ad.userId === currentUser.id)
+      // }
+      // return []
     },
     adById(state) {
       return (id) => {

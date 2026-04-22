@@ -4,10 +4,19 @@
       <v-col cols="12" sm="8" lg="6">
         <h1 class="text--secondary mb-3 mt-3">My ads</h1>
         
+        <v-alert 
+          v-if="!myAds || myAds.length === 0" 
+          type="info" 
+          class="mb-3"
+        >
+          You don't have any ads yet. 
+          <router-link to="/new-ad">Create your first ad!</router-link>
+        </v-alert>
+        
         <v-card 
           class="mb-3" 
           max-width="1000"
-          v-for="ad in ads"
+          v-for="ad in myAds"
           :key="ad.id"
         >
           <v-row>
@@ -24,6 +33,7 @@
                 <v-btn color="primary" variant="text" :to="'/ad/' + ad.id">
                   Open
                 </v-btn>
+                <buy-ad-modal :ad="ad"></buy-ad-modal>
               </v-card-actions>
             </v-col>
           </v-row>
@@ -37,7 +47,7 @@
 <script>
 export default {
   computed: {
-    ads() {
+    myAds() {
       return this.$store.getters.myAds
     }
   }
