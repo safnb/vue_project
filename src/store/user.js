@@ -63,13 +63,17 @@ export default {
           throw new Error('Упс... Ошибка логина или пароля')
         })
       }
+    },
+    
+    // НОВЫЙ action: Logout
+    logoutUser({ commit }) {
+      commit('setUser', null)
     }
   },
   getters: {
     user(state) {
       return state.user
     },
-    // НОВЫЙ GETTER
     isUserLoggedIn(state) {
       return state.user !== null
     }
