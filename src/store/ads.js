@@ -54,15 +54,28 @@ export default {
   mutations: {
     createAd(state, payload) {
       state.ads.push(payload)
+    },
+    loadAds(state, payload) {
+      state.ads = payload
+    },
+    updateAd(state, { title, desc, id }) {
+      const ad = state.ads.find(a => {
+        return a.id === id
+      })
+      if (ad) {
+        ad.title = title
+        ad.desc = desc
+      }
     }
   },
   actions: {
-    async createAd({ commit, getters }, payload) {
+    async createAd({ commit, rootGetters }, payload) {
       // Генерируем уникальный id
       payload.id = Math.random()
       
       // Добавляем userId залогиненного пользователя
-      payload.userId = getters.user != null ? getters.user.id : '1'
+      const currentUser = rootGetters.user
+      payload.userId = currentUser != null ? currentUser.id : '1'
       
       // Очищаем ошибку
       commit('clearError', null, { root: true })
@@ -71,9 +84,7 @@ export default {
       commit('setLoading', true, { root: true })
       
       // Имитация запроса к серверу
-      let isRequestOk = true  // Для теста успешного создания
-      // let isRequestOk = false  // Для теста ошибки
-      
+      let isRequestOk = true
       let promise = new Promise((resolve) => {
         setTimeout(() => resolve('Done'), 3000)
       })
@@ -90,6 +101,31 @@ export default {
           throw new Error('Упс... Ошибка создания объявления')
         })
       }
+    },
+    
+    // НОВЫЙ action: updateAd
+    async updateAd({ commit }, { title, desc, id }) {
+      commit('clearError', null, { root: true })
+      commit('setLoading', true, { root: true })
+      
+      // Имитация запроса к серверу
+      let isRequestOk = true
+      let promise = new Promise((resolve) => {
+        resolve('Done')
+      })
+      
+      if (isRequestOk) {
+        await promise.then(() => {
+          commit('updateAd', { title, desc, id })
+          commit('setLoading', false, { root: true })
+        })
+      } else {
+        await promise.then(() => {
+          commit('setLoading', false, { root: true })
+          commit('setError', 'Ошибка редактирования объявления', { root: true })
+          throw new Error('Упс... Ошибка редактирования объявления')
+        })
+      }
     }
   },
   getters: {
@@ -101,13 +137,13 @@ export default {
         return ad.promo
       })
     },
-myAds(state, getters, rootState, rootGetters) {
-  const currentUser = rootGetters.user
-  if (currentUser) {
-    return state.ads.filter(ad => ad.userId == currentUser.id)
-  }
-  return []
-},
+    myAds(state, getters, rootState, rootGetters) {
+      const currentUser = rootGetters.user
+      if (currentUser) {
+        return state.ads.filter(ad => ad.userId === currentUser.id)
+      }
+      return []
+    },
     adById(state) {
       return (id) => {
         return state.ads.find(ad => ad.id == id)
