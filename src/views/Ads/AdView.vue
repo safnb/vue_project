@@ -22,7 +22,7 @@
           
           <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn class="warning" color="orange">Edit</v-btn>
+            <EditAdModal />
             <v-btn class="success" color="green">Buy</v-btn>
           </v-card-actions>
         </v-card>
@@ -32,16 +32,17 @@
 </template>
 
 <script>
+import EditAdModal from './EditAdModal.vue'
+
 export default {
-  data() {
-    return {};
-  },
   props: ['id'],
+  components: {
+    EditAdModal
+  },
   computed: {
     ad() {
-      const id = this.id
-      return this.$store.getters.adById(id)
+      return this.$store.getters.adById(this.id)
     }
   }
-};
+}
 </script>
