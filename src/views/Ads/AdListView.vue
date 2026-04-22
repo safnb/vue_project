@@ -7,16 +7,16 @@
         <v-card 
           class="mb-3" 
           max-width="1000"
-          v-for="ad in myAds"
+          v-for="ad in ads"
           :key="ad.id"
         >
           <v-row>
-            <v-col xs="4">
+            <v-col cols="4">
               <v-img :src="ad.src" height="175px" cover>
               </v-img>
             </v-col>
 
-            <v-col xs="8">
+            <v-col cols="8">
               <h2 class="text--primary">{{ ad.title }}</h2>
               <p style="height: 85px; overflow: hidden; text-overflow: ellipsis;">{{ ad.desc }}</p>
               <v-card-actions>
@@ -37,7 +37,7 @@
 <script>
 export default {
   computed: {
-    myAds() {
+    ads() {
       return this.$store.getters.myAds
     }
   }

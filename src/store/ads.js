@@ -101,13 +101,13 @@ export default {
         return ad.promo
       })
     },
-    myAds(state, getters) {
-      // Возвращаем только объявления текущего пользователя
-      if (getters.user) {
-        return state.ads.filter(ad => ad.userId === getters.user.id)
-      }
-      return state.ads
-    },
+myAds(state, getters, rootState, rootGetters) {
+  const currentUser = rootGetters.user
+  if (currentUser) {
+    return state.ads.filter(ad => ad.userId == currentUser.id)
+  }
+  return []
+},
     adById(state) {
       return (id) => {
         return state.ads.find(ad => ad.id == id)
