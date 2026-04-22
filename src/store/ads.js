@@ -57,9 +57,39 @@ export default {
     }
   },
   actions: {
-    createAd({ commit }, payload) {
+    async createAd({ commit, getters }, payload) {
+      // Генерируем уникальный id
       payload.id = Math.random()
-      commit('createAd', payload)
+      
+      // Добавляем userId залогиненного пользователя
+      payload.userId = getters.user != null ? getters.user.id : '1'
+      
+      // Очищаем ошибку
+      commit('clearError', null, { root: true })
+      
+      // Запускаем лоудер
+      commit('setLoading', true, { root: true })
+      
+      // Имитация запроса к серверу
+      let isRequestOk = true  // Для теста успешного создания
+      // let isRequestOk = false  // Для теста ошибки
+      
+      let promise = new Promise((resolve) => {
+        setTimeout(() => resolve('Done'), 3000)
+      })
+      
+      if (isRequestOk) {
+        await promise.then(() => {
+          commit('createAd', payload)
+          commit('setLoading', false, { root: true })
+        })
+      } else {
+        await promise.then(() => {
+          commit('setLoading', false, { root: true })
+          commit('setError', 'Ошибка создания объявления', { root: true })
+          throw new Error('Упс... Ошибка создания объявления')
+        })
+      }
     }
   },
   getters: {
@@ -71,7 +101,11 @@ export default {
         return ad.promo
       })
     },
-    myAds(state) {
+    myAds(state, getters) {
+      // Возвращаем только объявления текущего пользователя
+      if (getters.user) {
+        return state.ads.filter(ad => ad.userId === getters.user.id)
+      }
       return state.ads
     },
     adById(state) {
