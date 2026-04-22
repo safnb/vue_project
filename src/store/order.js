@@ -1,49 +1,45 @@
-// Вспомогательный класс Order
-class Order {
-  constructor(name, phone, adId, userId, done = false, id = null) {
-    this.name = name
-    this.phone = phone
-    this.adId = adId
-    this.userId = userId
-    this.done = done
-    this.id = id
-  }
-}
-
 export default {
   state: {
-    orders: []
+    orders: []  // Инициализируем пустым массивом
   },
   mutations: {
     createOrder(state, payload) {
-      state.orders.push(payload)
-      console.log('Order added to store:', payload)  // Для отладки
+      const newId = Date.now().toString()
+      const order = {
+        id: newId,
+        ...payload,
+        done: false
+      }
+      state.orders.push(order)
+      console.log('Order created:', order)  // Для отладки
     },
     clearError(state) {
       // Очистка ошибки (если нужно)
     },
     setError(state, error) {
-      console.error('Error:', error)
+      console.error('Error:', error)  // Для отладки
     }
   },
   actions: {
     async createOrder({ commit }, { name, phone, adId, userId }) {
-      // Создаём экземпляр класса Order
-      let payload = new Order(name, phone, adId, userId, false, Math.random())
+      console.log('Creating order with:')
+      console.log('name:', name)
+      console.log('phone:', phone)
+      console.log('adId:', adId)
+      console.log('userId:', userId)
       
-      console.log('Creating order with payload:', payload)
       commit('clearError')
       
       // Заглушка запроса
       let isRequestOk = true
       let promise = new Promise(function(resolve) {
-        setTimeout(() => resolve('Done'), 3000)
+        setTimeout(() => resolve('Done'), 3000)  // 3 секунды задержки
       })
       
       if (isRequestOk) {
         await promise.then(() => {
           // Вызываем commit для добавления заказа
-          commit('createOrder', payload)
+          commit('createOrder', { name, phone, adId, userId })
         })
       } else {
         await promise.then(() => {
@@ -56,13 +52,6 @@ export default {
   getters: {
     orders(state) {
       return state.orders
-    },
-    ordersByUserId(state, getters, rootState) {
-      const currentUser = rootState.user.user
-      if (currentUser) {
-        return state.orders.filter(order => order.userId === currentUser.id)
-      }
-      return []
     }
   }
 }
