@@ -90,19 +90,17 @@ export default {
           title: this.title,
           desc: this.description,
           promo: this.promo,
-          src: "https://i.pinimg.com/1200x/3f/fe/4a/3ffe4a3e267fb92f41eda4c434599ba8.jpg"
+          src: "https://cdn.vuetifyjs.com/images/cards/cooking.png"
         }
         
-        this.$store.dispatch('createAd', ad)
+        this.$store.dispatch("createAd", ad)
           .then(() => {
-            this.title = ''
-            this.description = ''
-            this.promo = false
-            this.$refs.form.resetValidation()
-            this.$router.push('/list')
+            // Успешное создание - редирект на страницу списка объявлений
+            this.$router.push("/list")
           })
           .catch((err) => {
-            console.log(err.message)
+            // Ошибка при создании
+            console.log(err)
           })
       }
     }
