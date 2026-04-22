@@ -33,7 +33,7 @@
     
       <v-toolbar-title>
         <v-btn text to="/" class="font-weight-bold">
-         Главная
+          Главная
         </v-btn>
       </v-toolbar-title>
       
@@ -54,6 +54,25 @@
     <v-main>
       <router-view></router-view>
     </v-main>
+
+    <!-- СНЕКБАР ДЛЯ ОТОБРАЖЕНИЯ ОШИБОК -->
+    <v-snackbar
+      v-model="error"
+      multi-line
+      :timeout="2000"
+      color="primary"
+    >
+      {{ error }}
+      <template v-slot:actions>
+        <v-btn
+          variant="text"
+          @click="closeError"
+        >
+          Close
+        </v-btn>
+      </template>
+    </v-snackbar>
+    
   </v-app>
 </template>
 
@@ -63,13 +82,23 @@ export default {
     return {
       drawer: false,
       links: [
-        {title: "Все объявления", icon: "mdi-view-list", url: "/list"},  // ← ИСПРАВЛЕНО
+        {title: "Все объявления", icon: "mdi-view-list", url: "/list"},
         {title: "Просмотр объявления", icon: "mdi-eye", url: "/ad/1"},
         {title: "Новое объявление", icon: "mdi-note-plus-outline", url: "/new"},
         {title: "Вход", icon: "mdi-login", url: "/login"},
         {title: "Регистрация", icon: "mdi-account-plus", url: "/registration"},
         {title: "Мои заказы", icon: "mdi-bookmark-multiple-outline", url: "/orders"}
       ]
+    }
+  },
+  computed: {
+    error() {
+      return this.$store.getters.error
+    }
+  },
+  methods: {
+    closeError() {
+      this.$store.dispatch('clearError')
     }
   }
 }
