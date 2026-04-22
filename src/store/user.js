@@ -41,13 +41,12 @@ export default {
       }
     },
     
-    // Логин пользователя (скопировано из registerUser)
+    // Логин пользователя
     async loginUser({ commit }, { email, password }) {
       commit('clearError', null, { root: true })
       commit('setLoading', true, { root: true })
       
-      // Здесь выполняется запрос на сервер
-      let isRequestOk = false  // ← для теста ошибки
+      let isRequestOk = true
       let promise = new Promise((resolve) => {
         setTimeout(() => resolve('Done'), 3000)
       })
@@ -69,6 +68,10 @@ export default {
   getters: {
     user(state) {
       return state.user
+    },
+    // НОВЫЙ GETTER
+    isUserLoggedIn(state) {
+      return state.user !== null
     }
   }
 }
